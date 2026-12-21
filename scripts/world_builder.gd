@@ -55,7 +55,15 @@ func _build_roads() -> void:
 		_add_box(self, Vector3(3.0, 0.025, 0.16), Vector3(i * 9.0, 0.11, 0), Color(0.85, 0.78, 0.48), false)
 
 func _build_buildings() -> void:
-	_add_box(self, Vector3(12, 8, 10), Vector3(-16, 4, -15), Color(0.42, 0.46, 0.52))
+	# The clinic is built from separate walls so its doorway and interior are actually traversable.
+	_add_box(self, Vector3(12, 0.3, 10), Vector3(-16, 0.15, -15), Color(0.30, 0.34, 0.38))
+	_add_box(self, Vector3(12, 8, 0.35), Vector3(-16, 4, -20), Color(0.42, 0.46, 0.52))
+	_add_box(self, Vector3(0.35, 8, 10), Vector3(-22, 4, -15), Color(0.42, 0.46, 0.52))
+	_add_box(self, Vector3(0.35, 8, 10), Vector3(-10, 4, -15), Color(0.42, 0.46, 0.52))
+	_add_box(self, Vector3(4.8, 8, 0.35), Vector3(-19.6, 4, -10), Color(0.42, 0.46, 0.52))
+	_add_box(self, Vector3(4.8, 8, 0.35), Vector3(-12.4, 4, -10), Color(0.42, 0.46, 0.52))
+	_add_box(self, Vector3(12, 0.35, 10), Vector3(-16, 8, -15), Color(0.32, 0.37, 0.42))
+
 	_add_box(self, Vector3(10, 6, 12), Vector3(18, 3, -18), Color(0.48, 0.39, 0.31))
 	_add_box(self, Vector3(13, 9, 10), Vector3(-18, 4.5, 19), Color(0.34, 0.42, 0.48))
 
@@ -77,7 +85,6 @@ func _build_buildings() -> void:
 	door.add_child(door_mesh)
 	add_child(door)
 	door.set_script(load("res://scripts/world_door.gd"))
-
 func _build_lamppost() -> void:
 	_add_box(self, Vector3(0.18, 4.5, 0.18), Vector3(5, 2.25, -5), Color(0.18, 0.19, 0.2))
 	lamp_light = OmniLight3D.new()
