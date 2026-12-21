@@ -35,7 +35,7 @@ func save_game(player: PlayerController, events: EventDirector, world: WorldBuil
 	var dir := DirAccess.open("user://")
 	if dir == null:
 		return false
-	if dir.file_exists("city_signals_save.json"):
+	if FileAccess.file_exists(SAVE_PATH):
 		dir.remove("city_signals_save.json")
 	var rename_error := dir.rename("city_signals_save.json.tmp", "city_signals_save.json")
 	return rename_error == OK
