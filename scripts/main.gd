@@ -5,7 +5,7 @@ var world: WorldBuilder
 var events: EventDirector
 var saves: SaveSystem
 var status_label: Label
-var mission_done: bool = false
+var mission_state: String = "not_started"
 
 func _ready() -> void:
 	_setup_input()
@@ -20,12 +20,14 @@ func _ready() -> void:
 	player.position = Vector3(0, 0.2, 12)
 	add_child(player)
 	player.feedback_requested.connect(_show_message)
+	world.npc_spoken.connect(_on_npc_spoken)
 
 	events = EventDirector.new()
 	events.name = "EventDirector"
 	add_child(events)
 	events.setup(world)
 	events.event_message.connect(_show_message)
+	events.anomaly_resolved.connect(_on_anomaly_resolved)
 
 	saves = SaveSystem.new()
 	saves.name = "SaveSystem"
@@ -34,16 +36,14 @@ func _ready() -> void:
 	_build_ui()
 	_show_message("Добро пожаловать в район Сосновый. Найдите Илью у перекрёстка. F6 — тест аномалии.")
 	if saves.load_game(player, events, world):
+		mission_state = saves.loaded_mission_state
 		_show_message("Сохранение загружено.")
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("save_game"):
-		_show_message("Сохранение: " + ("успешно." if saves.save_game(player, events, world) else "ошибка."))
+		_show_message("Сохранение: " + ("успешно." if saves.save_game(player, events, world, mission_state) else "ошибка."))
 	if Input.is_action_just_pressed("load_game"):
 		_show_message("Загрузка: " + ("успешно." if saves.load_game(player, events, world) else "сохранение не найдено или повреждено."))
-	if Input.is_action_just_pressed("mission_action") and not mission_done:
-		mission_done = true
-		_show_message("Задание выполнено: вы поговорили с местным жителем. Награда: 50 кредитов (прототип).")
 
 func _setup_input() -> void:
 	_add_key_action("move_forward", KEY_W)
@@ -54,7 +54,6 @@ func _setup_input() -> void:
 	_add_key_action("interact", KEY_E)
 	_add_key_action("save_game", KEY_F5)
 	_add_key_action("load_game", KEY_F9)
-	_add_key_action("mission_action", KEY_F3)
 
 func _add_key_action(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -96,6 +95,17 @@ func _build_ui() -> void:
 	help.position = Vector2(24, 680)
 	help.add_theme_font_size_override("font_size", 13)
 	canvas.add_child(help)
+
+func _on_npc_spoken(npc_id: String) -> void:
+	if npc_id == "ilya" and mission_state == "not_started":
+		mission_state = "investigate_lamp"
+		_show_message("Задание: проверьте фонарь у перекрёстка. Илья рассказал о странном свете.")
+		events.start_event("blue_lamp_01")
+
+func _on_anomaly_resolved(_event_id: String) -> void:
+	if mission_state == "investigate_lamp":
+		mission_state = "completed"
+		_show_message("Задание выполнено: вы исследовали странный след. Награда: 50 кредитов (прототип).")
 
 func _show_message(message: String) -> void:
 	if is_instance_valid(status_label):
