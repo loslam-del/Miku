@@ -43,7 +43,10 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("save_game"):
 		_show_message("Сохранение: " + ("успешно." if saves.save_game(player, events, world, mission_state) else "ошибка."))
 	if Input.is_action_just_pressed("load_game"):
-		_show_message("Загрузка: " + ("успешно." if saves.load_game(player, events, world) else "сохранение не найдено или повреждено."))
+		var loaded := saves.load_game(player, events, world)
+		if loaded:
+			mission_state = saves.loaded_mission_state
+		_show_message("Загрузка: " + ("успешно." if loaded else "сохранение не найдено или повреждено."))
 
 func _setup_input() -> void:
 	_add_key_action("move_forward", KEY_W)
@@ -55,7 +58,7 @@ func _setup_input() -> void:
 	_add_key_action("save_game", KEY_F5)
 	_add_key_action("load_game", KEY_F9)
 
-func _add_key_action(action: String, key: Key) -> void:
+func _add_key_action(action: String, key: int) -> void:
 	if not InputMap.has_action(action):
 		InputMap.add_action(action)
 	var event := InputEventKey.new()
