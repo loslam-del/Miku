@@ -73,3 +73,15 @@ func load_save_data(data: Dictionary) -> void:
 	resolved_events.clear()
 	for item in data.get("resolved_events", []):
 		resolved_events.append(str(item))
+	if is_instance_valid(world):
+		if active_event_id == "blue_lamp_01":
+			if event_stage >= 2:
+				world.lamp_light.light_color = Color(0.1, 0.8, 1.0)
+				world.lamp_light.light_energy = 2.4
+				world.create_anomaly_trace()
+			else:
+				world.lamp_light.light_energy = 0.15
+		elif resolved_events.has("blue_lamp_01"):
+			world.lamp_light.light_color = Color(0.55, 0.7, 0.85)
+			world.lamp_light.light_energy = 0.8
+			world.create_anomaly_trace()
