@@ -48,6 +48,10 @@ jobs:
         run: |
           godot --headless --editor --path . --quit
 
+      - name: Install Android build template
+        run: |
+          godot --headless --editor --path . --install-android-build-template
+
       - name: Export debug APK
         run: |
           mkdir -p build
