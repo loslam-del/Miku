@@ -5,11 +5,14 @@ const SAVE_PATH := "user://city_signals_save.json"
 const BACKUP_PATH := "user://city_signals_save.backup.json"
 const SAVE_VERSION := 1
 
-func save_game(player: PlayerController, events: EventDirector, world: WorldBuilder) -> bool:
+var loaded_mission_state: String = "not_started"
+
+func save_game(player: PlayerController, events: EventDirector, world: WorldBuilder, mission_state: String) -> bool:
 	var payload := {
 		"version": SAVE_VERSION,
 		"player_position": [player.global_position.x, player.global_position.y, player.global_position.z],
 		"door_inside": world.door_inside,
+		"mission_state": mission_state,
 		"events": events.get_save_data()
 	}
 	var json_text := JSON.stringify(payload, "\t")
@@ -55,5 +58,6 @@ func load_game(player: PlayerController, events: EventDirector, world: WorldBuil
 	if position_data.size() == 3:
 		player.global_position = Vector3(float(position_data[0]), float(position_data[1]), float(position_data[2]))
 	world.door_inside = bool(data.get("door_inside", false))
+	loaded_mission_state = str(data.get("mission_state", "not_started"))
 	events.load_save_data(data.get("events", {}))
 	return true
