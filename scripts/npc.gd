@@ -1,6 +1,10 @@
 extends StaticBody3D
 class_name CityNPC
 
+signal npc_spoken(npc_id: String)
+
+@export var npc_id: String = "resident_unknown"
+
 @export var npc_name: String = "Местный житель"
 @export_multiline var greeting: String = "В последнее время в городе происходят странные вещи."
 
@@ -25,4 +29,5 @@ func _ready() -> void:
 	add_child(visual)
 
 func interact(player: PlayerController) -> void:
+	npc_spoken.emit(npc_id)
 	player.show_feedback("%s: %s" % [npc_name, greeting])
