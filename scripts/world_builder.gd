@@ -58,7 +58,7 @@ func _build_roads() -> void:
 
 func _build_buildings() -> void:
 	# The clinic is built from separate walls so its doorway and interior are actually traversable.
-	_add_box(self, Vector3(12, 0.3, 10), Vector3(-16, 0.15, -15), Color(0.30, 0.34, 0.38))
+	_add_box(self, Vector3(12, 0.3, 10), Vector3(-16, 0.0, -15), Color(0.30, 0.34, 0.38))
 	_add_box(self, Vector3(12, 8, 0.35), Vector3(-16, 4, -20), Color(0.42, 0.46, 0.52))
 	_add_box(self, Vector3(0.35, 8, 10), Vector3(-22, 4, -15), Color(0.42, 0.46, 0.52))
 	_add_box(self, Vector3(0.35, 8, 10), Vector3(-10, 4, -15), Color(0.42, 0.46, 0.52))
