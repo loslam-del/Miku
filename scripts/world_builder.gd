@@ -1,6 +1,8 @@
 extends Node3D
 class_name WorldBuilder
 
+signal npc_spoken(npc_id: String)
+
 var door_inside := false
 var lamp_light: OmniLight3D
 var anomaly_marker: MeshInstance3D
@@ -96,16 +98,23 @@ func _build_lamppost() -> void:
 
 func _build_people() -> void:
 	var first := CityNPC.new()
+	first.npc_id = "ilya"
 	first.npc_name = "Илья"
 	first.greeting = "Я работаю в клинике. Ночью возле старой подстанции видели странный свет."
 	first.position = Vector3(-5, 0, 5)
+	first.npc_spoken.connect(_on_npc_spoken)
 	add_child(first)
 
 	var second := CityNPC.new()
+	second.npc_id = "marina"
 	second.npc_name = "Марина"
 	second.greeting = "Если услышишь гул у фонаря — лучше посмотри на него днём."
 	second.position = Vector3(9, 0, 8)
+	second.npc_spoken.connect(_on_npc_spoken)
 	add_child(second)
+
+func _on_npc_spoken(npc_id: String) -> void:
+	npc_spoken.emit(npc_id)
 
 func _build_vehicle() -> void:
 	var car := DrivableVehicle.new()
